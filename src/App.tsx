@@ -61,11 +61,6 @@ export default function App() {
     navigate(`/services/${next.slug}`, { replace: true });
   }, [brand]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const title = route.page === 'home' ? brand.name
-    : route.page === 'service' ? `${service?.name ?? 'Services'} — ${brand.name}`
-    : `${{ about: 'About Us', safety: 'Safety', careers: 'Join Our Team', contact: 'Contact', notfound: 'Not found' }[route.page]} — ${brand.name}`;
-  useEffect(() => { document.title = title; }, [title]);
-
   let page: JSX.Element;
   switch (route.page) {
     case 'home': page = <HomePage />; break;
