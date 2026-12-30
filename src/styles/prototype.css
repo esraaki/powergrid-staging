@@ -3,8 +3,7 @@
    to the bottom of the viewport. Deliberately neutral so it never
    reads as part of a company site.
    ================================================================== */
-/* Presentation mode: show only the default Design A without the switcher. */
-:root { --protobar-h: 0px; }
+:root { --protobar-h: 36px; }
 
 /* Reserve the ribbon's height so footer content is never hidden behind it. */
 body { padding-bottom: var(--protobar-h); background: #0a0b0c; }
@@ -16,7 +15,7 @@ body { padding-bottom: var(--protobar-h); background: #0a0b0c; }
   right: 0;
   bottom: 0;
   z-index: 300;
-  display: none;
+  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
