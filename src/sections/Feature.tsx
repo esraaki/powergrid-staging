@@ -1,10 +1,10 @@
 import type { FC } from 'react';
 import { motion } from 'motion/react';
 import type { FeatureData, Variant } from '../data/types';
-import { Display, Eyebrow, Img, Reveal, EASE } from '../components/ui';
+import { Button, Display, Eyebrow, Img, Reveal, EASE } from '../components/ui';
 
 /* A — Image with overlapping brand-colour panel. */
-const FeatureA: FC<FeatureData> = ({ eyebrow, title, body, images }) => (
+const FeatureA: FC<FeatureData> = ({ eyebrow, title, body, images, action }) => (
   <section className="feat-a" aria-labelledby="feature-title">
     <div className="feat-a__media">
       <Img src={images[0]} />
@@ -20,6 +20,7 @@ const FeatureA: FC<FeatureData> = ({ eyebrow, title, body, images }) => (
         <Eyebrow className="on-field">{eyebrow}</Eyebrow>
         <Display id="feature-title" size="m" lines={title} />
         <p>{body}</p>
+        {action && <Button action={action} tone="light" className="feat-a__action" />}
       </motion.div>
     </div>
   </section>

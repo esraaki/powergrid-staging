@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type AnchorHTMLAttributes, type MouseEvent } from 'react';
 
-/* Minimal history router — six route shapes do not justify a dependency.
+/* Minimal history router — a small set of routes does not justify a dependency.
    Direct loads / refreshes work because vercel.json rewrites to index.html. */
 
 export type Route =
@@ -8,6 +8,7 @@ export type Route =
   | { page: 'about' }
   | { page: 'safety' }
   | { page: 'careers' }
+  | { page: 'storm-list' }
   | { page: 'contact' }
   | { page: 'service'; slug: string }
   | { page: 'notfound' };
@@ -17,7 +18,7 @@ export function parseRoute(pathname: string): Route {
   if (p === '/') return { page: 'home' };
   const svc = p.match(/^\/services\/([^/]+)$/);
   if (svc) return { page: 'service', slug: decodeURIComponent(svc[1]) };
-  const named = p.match(/^\/(about|safety|careers|contact)$/);
+  const named = p.match(/^\/(about|safety|careers|storm-list|contact)$/);
   if (named) return { page: named[1] } as Route;
   return { page: 'notfound' };
 }

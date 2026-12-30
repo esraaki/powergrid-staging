@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 import { ArrowRight } from 'lucide-react';
-import type { Variant } from '../data/types';
+import type { Brand, Variant } from '../data/types';
 import { POWERGRID } from '../data/media';
 import { Link } from '../system/router';
 import { useSite } from '../system/site';
@@ -13,14 +13,18 @@ const COMPANY_LINKS = [
   { label: 'Contact', href: '/contact' },
 ];
 
+const companyLinks = (brand: Brand) => brand.stormRosterUrl
+  ? [...COMPANY_LINKS.slice(0, 2), { label: 'Join Our Storm List', href: '/storm-list' }, ...COMPANY_LINKS.slice(2)]
+  : COMPANY_LINKS;
+
 function Legal() {
   const { brand } = useSite();
   return (
     <div className="footer__legal">
       <span>© {new Date().getFullYear()} {brand.name}. All rights reserved.</span>
       <span className="footer__legal-links">
-        <a href="#privacy">Privacy Policy</a>
-        <a href="#terms">Terms of Use</a>
+        <a href={brand.privacyUrl ?? '#privacy'}>Privacy Policy</a>
+        {!brand.privacyUrl && <a href="#terms">Terms of Use</a>}
       </span>
     </div>
   );
@@ -53,7 +57,7 @@ const FooterA: FC<FooterProps> = () => {
             <Link href="/" aria-label={`${brand.name} — home`}><BrandLogo tone="dark" /></Link>
             <SocialLinks />
           </div>
-          <LinkList title="Company" links={COMPANY_LINKS} />
+          <LinkList title="Company" links={companyLinks(brand)} />
           <LinkList title="Services" links={services} />
           <div className="footer__col footer-a__pg">
             <p className="footer__title">A PowerGrid Services company</p>
@@ -78,7 +82,7 @@ const FooterB: FC<FooterProps> = () => {
         </div>
         <nav className="footer-b__nav" aria-label="Footer">
           <ul>
-            {COMPANY_LINKS.map(l => (
+            {companyLinks(brand).map(l => (
               <li key={l.href}><Link href={l.href}>{l.label}</Link></li>
             ))}
           </ul>
@@ -117,7 +121,7 @@ const FooterC: FC<FooterProps> = ({ home }) => {
             <Link href="/" aria-label={`${brand.name} — home`}><BrandLogo tone="light" /></Link>
             {brand.contact.phone && <p><a href={`tel:${brand.contact.phone.replace(/\D/g, '')}`}>{brand.contact.phone}</a></p>}
           </div>
-          <LinkList title="Company" links={COMPANY_LINKS} />
+          <LinkList title="Company" links={companyLinks(brand)} />
           <LinkList title="Services" links={services} />
           <div className="footer__col footer-c__pg">
             <p className="footer__title">Follow</p>

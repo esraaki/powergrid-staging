@@ -7,13 +7,13 @@ import { SiteCtx, type SiteState } from './system/site';
 import { Navigation } from './components/Navigation';
 import { Slot } from './components/ui';
 import { FOOTER } from './sections/Footer';
-import { AboutPage, CareersPage, ContactPage, HomePage, NotFoundPage, SafetyPage, ServicePage, navToneFor } from './pages/Pages';
+import { AboutPage, CareersPage, ContactPage, HomePage, NotFoundPage, SafetyPage, ServicePage, StormRosterPage, navToneFor } from './pages/Pages';
 import { ProtoBar } from './prototype/Switchers';
 
 export default function App() {
   const { path, navigate } = useRouter();
   /* Prototype state lives in memory only: it survives in-app navigation, and every
-     full page refresh starts the presentation again from pure Design A. */
+     full page refresh starts the presentation again from Website 1 (AMPP). */
   const [view, setView] = useState<View>(INITIAL_VIEW);
   const [showLabels, setShowLabels] = useState(false);
 
@@ -67,6 +67,7 @@ export default function App() {
     case 'about': page = <AboutPage />; break;
     case 'safety': page = <SafetyPage />; break;
     case 'careers': page = <CareersPage />; break;
+    case 'storm-list': page = <StormRosterPage />; break;
     case 'contact': page = <ContactPage />; break;
     case 'service': page = service ? <ServicePage service={service} /> : <NotFoundPage />; break;
     default: page = <NotFoundPage />;

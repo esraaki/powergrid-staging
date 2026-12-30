@@ -92,6 +92,7 @@ export function Navigation({ tone }: { tone: NavTone }) {
   }, [mobileOpen]);
 
   const about: MenuItem[] = [{ label: 'About Us', href: '/about' }, { label: 'Join Our Team', href: '/careers' }];
+  if (brand.stormRosterUrl) about.push({ label: 'Join Our Storm List', href: '/storm-list' });
   const services: MenuItem[] = brand.services.map(s => ({ label: s.name, href: `/services/${s.slug}` }));
   const solid = tone === 'solid' || scrolled;
 
@@ -105,7 +106,7 @@ export function Navigation({ tone }: { tone: NavTone }) {
 
         <nav className="nav__primary" aria-label="Primary">
           <ul>
-            <Dropdown label="About" items={about} active={path === '/about' || path === '/careers'} />
+            <Dropdown label="About" items={about} active={path === '/about' || path === '/careers' || path === '/storm-list'} />
             <Dropdown label="Services" items={services} active={path.startsWith('/services/')} />
             <li className="nav__item">
               <Link className={`nav__link${path === '/safety' ? ' is-current' : ''}`} href="/safety" aria-current={path === '/safety' ? 'page' : undefined}>Safety</Link>

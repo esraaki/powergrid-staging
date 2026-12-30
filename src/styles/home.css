@@ -406,6 +406,7 @@
 .feat-a__container { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--col-gap); align-self: end; padding-block: clamp(64px, 8vw, 128px); }
 .feat-a__panel { grid-column: 7 / -1; padding: clamp(36px, 4.4vw, 72px); background: var(--accent-field); color: #fff; }
 .feat-a__panel > p { max-width: 44ch; margin-top: 28px; color: rgba(255, 255, 255, 0.92); }
+.feat-a__action { margin-top: 24px; }
 @media (max-width: 900px) {
   .feat-a { display: block; min-height: 0; }
   .feat-a__media { position: relative; aspect-ratio: 4 / 3; }

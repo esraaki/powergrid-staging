@@ -83,7 +83,7 @@ export const WEBSITES: Website[] = [
 ];
 
 /** The presentation's starting point — and what every full page refresh returns to. */
-export const INITIAL_VIEW: View = { kind: 'design', design: 'A' };
+export const INITIAL_VIEW: View = { kind: 'website', website: WEBSITES[0] };
 
 /** Brand + section composition for whatever the prototype is showing. */
 export function resolveView(view: View): { brand: Brand; layout: SiteLayout } {

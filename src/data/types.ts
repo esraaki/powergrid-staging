@@ -14,6 +14,7 @@ export type Service = {
   image: string;
   /** Optional service-specific capability list; falls back to the shared list. */
   capabilities?: string[];
+  detail?: { heading: string; paragraphs: string[] };
 };
 
 export type SocialLink = { network: 'facebook' | 'instagram' | 'linkedin'; href: string };
@@ -59,7 +60,7 @@ export type Brand = {
     hero: { eyebrow: string; title: string[]; body: string };
     who: { heading: string; body: string };
     services: { title: string[]; intro: string };
-    feature: { eyebrow: string; title: string[]; body: string };
+    feature: { eyebrow: string; title: string[]; body: string; action?: Action };
   };
   pages: {
     about: { heading: string; body: string };
@@ -74,6 +75,9 @@ export type Brand = {
   social: SocialLink[];
   /** External careers / ATS platform. Company-specific. */
   careersUrl?: string;
+  /** Optional company-specific links. */
+  stormRosterUrl?: string;
+  privacyUrl?: string;
   /** Keys from shared badge library — certifications differ per company. */
   badges: string[];
 };
@@ -86,7 +90,7 @@ export type HeroData = { eyebrow: string; title: string[]; body: string; images:
 export type WhoData = { eyebrow: string; heading: string; body: string; image: string; secondaryImage?: string; action: Action };
 export type PowerGridData = { statement: string };
 export type ServicesData = { eyebrow: string; title: string[]; intro: string; services: Service[] };
-export type FeatureData = { eyebrow: string; title: string[]; body: string; images: string[] };
+export type FeatureData = { eyebrow: string; title: string[]; body: string; images: string[]; action?: Action };
 export type PageHeroData = { eyebrow: string; title: string; image: string };
 export type EditorialData = { index?: string; eyebrow: string; heading: string; paragraphs: string[]; lead?: boolean };
 export type MediaData = EditorialData & { image: string; reverse?: boolean };

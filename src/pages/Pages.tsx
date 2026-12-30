@@ -72,7 +72,7 @@ export function AboutPage() {
         <Ed index="01" eyebrow="Who we are" heading={b.pages.about.heading} paragraphs={c.who} lead />
       </Slot>
       <Slot name="Our Approach" variant={layout.media}>
-        <Md index="02" eyebrow="Our approach" heading={c.approach.heading} paragraphs={c.approach.paragraphs} image={b.images.approach} />
+        <Md index="02" eyebrow={b.key === "ampp" ? "Leadership & history" : "Our approach"} heading={c.approach.heading} paragraphs={c.approach.paragraphs} image={b.images.approach} />
       </Slot>
       <Slot name="Careers CTA" variant={layout.cta.about}>
         <Cta
@@ -92,7 +92,7 @@ export function ServicePage({ service }: { service: Service }) {
   const { brand: b, layout } = useSite();
   const PH = PAGE_HERO[layout.pageHero], Ed = EDITORIAL[layout.editorial], Cap = CAPABILITIES[layout.capabilities];
   const Cta = CTA[layout.cta.service], Other = OTHER_SERVICES[layout.otherServices];
-  const c = serviceCopy(b, service.summary);
+  const c = serviceCopy(b, service);
   const others = b.services.filter(s => s.slug !== service.slug);
   return (
     <>
@@ -101,7 +101,7 @@ export function ServicePage({ service }: { service: Service }) {
         <Ed index="01" eyebrow={service.name} heading={c.heading} paragraphs={c.paragraphs} lead />
       </Slot>
       <Slot name="Capabilities" variant={layout.capabilities}>
-        <Cap eyebrow="Capabilities" heading="Capabilities may include" items={service.capabilities ?? DEFAULT_CAPABILITIES} />
+        <Cap eyebrow="Capabilities" heading={service.capabilities ? "What we do" : "Capabilities may include"} items={service.capabilities ?? DEFAULT_CAPABILITIES} />
       </Slot>
       <Slot name="Service CTA" variant={layout.cta.service}>
         <Cta {...contactCta(b, b.images.cta)} />
@@ -130,7 +130,7 @@ export function SafetyPage() {
         <Bd index="02" eyebrow="Safety information" heading={c.information.heading} paragraphs={c.information.paragraphs} badges={badges} />
       </Slot>
       <Slot name="Program" variant={layout.media}>
-        <Md index="03" eyebrow="Program content" heading={c.program.heading} paragraphs={c.program.paragraphs} image={b.images.safetyProgram} />
+        <Md index="03" eyebrow={b.key === "ampp" ? "Hazard prevention" : "Program content"} heading={c.program.heading} paragraphs={c.program.paragraphs} image={b.images.safetyProgram} />
       </Slot>
       <Slot name="Training" variant={layout.media}>
         <Md index="04" eyebrow="Training & accountability" heading={c.training.heading} paragraphs={c.training.paragraphs} image={b.images.safetyTraining} reverse />
@@ -158,15 +158,36 @@ export function CareersPage() {
         <Ed index="01" eyebrow="Opportunities" heading={b.pages.careers.heading} paragraphs={c.intro} lead />
       </Slot>
       <Slot name="Why Join Us" variant={layout.media}>
-        <Md index="02" eyebrow="Why join us" heading={c.why.heading} paragraphs={c.why.paragraphs} image={b.images.careersWhy} />
+        <Md index="02" eyebrow={b.key === "ampp" ? "Applicant requirements" : "Why join us"} heading={c.why.heading} paragraphs={c.why.paragraphs} image={b.images.careersWhy} />
       </Slot>
       <Slot name="Open Positions CTA" variant={layout.cta.careers}>
         <Cta
           eyebrow="Open positions"
-          heading="View open positions."
-          body={`Current openings for ${b.name} are listed on our careers platform, where you can review role details and apply.`}
-          action={{ label: 'View open positions', href: b.careersUrl ?? '#', external: true }}
+          heading={b.careersUrl ? "View open positions." : "Ready to join our team?"}
+          body={b.careersUrl ? `Current openings for ${b.name} are listed on our careers platform, where you can review role details and apply.` : `Contact ${b.name} to learn about current opportunities and how to apply.`}
+          action={b.careersUrl ? { label: 'View open positions', href: b.careersUrl, external: true } : { label: 'Contact AMPP', href: '/contact' }}
           image={b.images.cta}
+        />
+      </Slot>
+    </>
+  );
+}
+
+/* ---------------- Storm roster ---------------- */
+export function StormRosterPage() {
+  const { brand: b, layout } = useSite();
+  if (!b.stormRosterUrl) return <NotFoundPage />;
+  const PH = PAGE_HERO[layout.pageHero], Cta = CTA[layout.cta.careers];
+  return (
+    <>
+      <Slot name="Page Hero" variant={layout.pageHero}><PH eyebrow={b.name} title="Join Our Storm List" image={b.images.safety} /></Slot>
+      <Slot name="Storm Roster" variant={layout.cta.careers}>
+        <Cta
+          eyebrow="Storm response"
+          heading="Be part of our storm response team."
+          body="Interested in supporting emergency power restoration? Register your interest in joining AMPP’s storm roster through our official sign-up form."
+          action={{ label: 'Join our storm roster', href: b.stormRosterUrl, external: true }}
+          image={b.images.careers}
         />
       </Slot>
     </>
@@ -203,7 +224,7 @@ export function ContactPage() {
         <Ct
           eyebrow={`Contact ${b.shortName}`}
           heading="Let’s start a conversation."
-          body="Have a project, field need or general question? Reach out and we’ll connect you with the right person on our team."
+          body={b.key === "ampp" ? "Get in touch with our Winchester office about electrical construction, service inquiries or career opportunities. For an immediate response, use our dedicated emergency support number." : "Have a project, field need or general question? Reach out and we’ll connect you with the right person on our team."}
           items={contactItems(b)}
         />
       </Slot>
